@@ -1,0 +1,16 @@
+Dataset,Algorithm,Items Count,Average Bins,Average Execution Time,Best Bins,Optimality Proven
+Small,Backtracking,7,3,8.800020441412926e-06,3,True
+Small,Genetic,7,3,0.35307523999363183,3,True
+Small,Memetic,7,3,2.6617855999618767,3,True
+Medium,Backtracking,12,6,7.74008221924305e-06,6,True
+Medium,Genetic,12,6,0.39799522003158927,6,True
+Medium,Memetic,12,6,3.4931096199899914,6,True
+Large,Backtracking,30,11,2.167997881770134e-05,11,True
+Large,Genetic,30,11,0.7693801799789071,11,True
+Large,Memetic,30,11,9.486361219966785,11,True
+Challenging,Backtracking,12,5,5.659926682710648e-06,5,True
+Challenging,Genetic,12,5,0.2823018399998546,5,True
+Challenging,Memetic,12,5,3.11875434005633,5,True
+Search Challenge,Backtracking,6,2,2.393997274339199e-05,2,True
+Search Challenge,Genetic,6,2,0.20453904001042247,2,True
+Search Challenge,Memetic,6,2,1.806250159954652,2,True
