@@ -147,3 +147,4 @@ def solve_backtracking(items, capacity):
         "pruned_nodes": pruned_nodes,
         "optimal": True
     }
+# alo
