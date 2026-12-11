@@ -172,6 +172,7 @@ def solve_memetic(
             for ch in population
         ]
 
+        
         generation_best_index = max(
             range(population_size),
             key=lambda i: fitness_scores[i]
@@ -180,6 +181,8 @@ def solve_memetic(
         generation_best_fitness = fitness_scores[
             generation_best_index
         ]
+
+        average_fitness = sum(fitness_scores) / len(fitness_scores)
 
         if generation_best_fitness > best_fitness:
 
@@ -196,8 +199,11 @@ def solve_memetic(
         history.append({
             "generation": generation + 1,
             "best_fitness": best_fitness,
+            "generation_best_fitness": generation_best_fitness,
+            "average_fitness": average_fitness,
             "number_of_bins": len(best_solution)
         })
+
 
     execution_time = perf_counter() - start_time
 

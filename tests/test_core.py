@@ -9,6 +9,35 @@ from algorithms.memetic import solve_memetic
 from core.problem import validate_input, validate_solution
 from core.evaluation import calculate_fitness
 
+def brute_force_min_bins(items, capacity):
+    items = sorted(items, reverse=True)
+    best = len(items)
+
+    def search(index, bins):
+        nonlocal best
+
+        if len(bins) >= best:
+            return
+
+        if index == len(items):
+            best = min(best, len(bins))
+            return
+
+        item = items[index]
+
+        for i in range(len(bins)):
+            if bins[i] + item <= capacity:
+                bins[i] += item
+                search(index + 1, bins)
+                bins[i] -= item
+
+        bins.append(item)
+        search(index + 1, bins)
+        bins.pop()
+
+    search(0, [])
+    return best
+
 
 class TestBinPackingCore(unittest.TestCase):
 
@@ -91,6 +120,43 @@ class TestBinPackingCore(unittest.TestCase):
         )
 
         self.assertTrue(valid, message)
+        
+    def test_backtracking_finds_better_than_ffd(self):
+        items = [3, 3, 2, 2, 2, 2]
+        capacity = 7
+
+        result = solve_backtracking(items, capacity)
+
+        self.assertEqual(result["number_of_bins"], 2)
+        self.assertTrue(result["optimal"])
+
+        valid, message = validate_solution(
+            items, capacity, result["solution"]
+        )
+
+        self.assertTrue(valid, message)  
+        
+    def test_backtracking_against_brute_force(self):
+        test_cases = [
+            ([3, 3, 2, 2, 2, 2], 7),
+            ([4, 4, 4, 4], 8),
+            ([6, 5, 4, 3, 2], 10),
+            ([7, 6, 5, 4, 3, 2], 12),
+            ([5, 5, 5, 5, 5, 5], 10),
+        ]
+
+        for items, capacity in test_cases:
+            with self.subTest(items=items, capacity=capacity):
+                expected = brute_force_min_bins(items, capacity)
+
+                result = solve_backtracking(items, capacity)
+
+                self.assertEqual(
+                    result["number_of_bins"],
+                    expected
+                )
+
+                self.assertTrue(result["optimal"])
 
     # Genetic Algorithm
 

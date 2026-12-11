@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 from algorithms.backtracking import solve_backtracking
 from algorithms.genetic import solve_genetic
 from algorithms.memetic import solve_memetic
-from visualization import draw_bins
-
+from core.problem import validate_solution
+from visualization import draw_bins, plot_convergence
 
 st.set_page_config(
     page_title="Bin Packing AI Solver",
@@ -164,6 +164,16 @@ if st.sidebar.button("Solve Problem", type="primary"):
             with st.spinner(f"Running {name}..."):
                 results[name] = run_algorithm(name, items, capacity)
 
+            is_valid, message = validate_solution(
+                items,
+                capacity,
+                results[name]["solution"]
+            )
+
+            if not is_valid:
+                st.error(f"{name} returned an invalid solution: {message}")
+                st.stop()
+
         # Display Results
         for name, result in results.items():
 
@@ -203,7 +213,23 @@ if st.sidebar.button("Solve Problem", type="primary"):
             st.pyplot(fig)
             plt.close(fig)
 
+            # Performance Across Generations
+            if name in ["Genetic Algorithm", "Memetic Algorithm"]:
+
+                if result.get("history"):
+
+                    st.write(f"### {name} - Performance Across Generations")
+
+                    convergence_fig = plot_convergence(
+                        result["history"],
+                        title=f"{name} - Fitness Convergence"
+                    )
+
+                    st.pyplot(convergence_fig)
+                    plt.close(convergence_fig)
+
             st.divider()
+
 
         # Compare Algorithms
         if len(results) > 1:

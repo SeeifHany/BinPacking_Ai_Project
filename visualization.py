@@ -54,20 +54,54 @@ def draw_bins(bins, capacity, title="Bin Packing Solution"):
     return fig
 
 
-def plot_convergence(history, title="Fitness Over Generations"):
-    if not history:
-        raise ValueError("No history to display.")
 
-    generations = [entry["generation"] for entry in history]
-    fitness = [entry["best_fitness"] for entry in history]
+def plot_convergence(history, title="Fitness Convergence"):
+    generations = [
+        entry["generation"] for entry in history
+    ]
+
+    best_fitness = [
+        entry["best_fitness"] for entry in history
+    ]
+
+    generation_best = [
+        entry["generation_best_fitness"] for entry in history
+    ]
+
+    average_fitness = [
+        entry["average_fitness"] for entry in history
+    ]
 
     fig, ax = plt.subplots(figsize=(10, 5))
-    ax.plot(generations, fitness, marker=".", linewidth=2)
 
-    ax.set_xlabel("Generation")
-    ax.set_ylabel("Best Fitness")
+    ax.plot(
+        generations,
+        best_fitness,
+        label="Best Fitness (So Far)",
+        linewidth=2
+    )
+
+    ax.plot(
+        generations,
+        generation_best,
+        label="Generation Best Fitness",
+        linestyle="--"
+    )
+
+    ax.plot(
+        generations,
+        average_fitness,
+        label="Average Population Fitness",
+        linestyle=":"
+    )
+
     ax.set_title(title)
-    ax.grid(alpha=0.3)
+    ax.set_xlabel("Generation")
+    ax.set_ylabel("Fitness")
+    ax.legend()
+    ax.grid(True, alpha=0.3)
 
-    plt.tight_layout()
+    fig.tight_layout()
+
     return fig
+
